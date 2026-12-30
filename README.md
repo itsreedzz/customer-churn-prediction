@@ -1,4 +1,5 @@
 # Telco Customer Churn Prediction & ChurnGuard Analytics
+**Live App:** [https://customer-churn-prediction-redz.vercel.app](https://customer-churn-prediction-redz.vercel.app)
 
 End-to-end machine learning project predicting telecom customer churn and optimizing the **retention intervention threshold** for maximum net profit — shipped as a decoupled full-stack web app (**FastAPI** + **Next.js App Router**).
 
