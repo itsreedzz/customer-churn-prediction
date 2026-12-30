@@ -69,3 +69,48 @@ def save_cleaned_data(df: pd.DataFrame, path: Path | str = PROCESSED_DATA_PATH) 
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False)
     return path
+
+NUMERIC_FEATURES = ["tenure", "MonthlyCharges", "TotalCharges"]
+BINARY_INT_FEATURES = ["SeniorCitizen"]
+CATEGORICAL_FEATURES = [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+]
+ALL_FEATURES = NUMERIC_FEATURES + BINARY_INT_FEATURES + CATEGORICAL_FEATURES
+
+
+def load_modeling_data(
+    processed_path: Path | str = PROCESSED_DATA_PATH,
+    raw_path: Path | str = RAW_DATA_PATH,
+) -> pd.DataFrame:
+    """Load cleaned dataset; rebuild from raw CSV if cleaned file is missing."""
+    processed_path = Path(processed_path)
+    if processed_path.exists():
+        return pd.read_csv(processed_path)
+    df_clean, _ = clean_telco_data(load_raw_data(raw_path))
+    save_cleaned_data(df_clean, processed_path)
+    return df_clean
+
+
+def split_features_target(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
+    """Split cleaned dataframe into feature matrix X and binary target y (1 = Churn)."""
+    missing_cols = set(ALL_FEATURES + [TARGET_COL]) - set(df.columns)
+    if missing_cols:
+        raise ValueError(f"Kolom wajib tidak ditemukan: {sorted(missing_cols)}")
+
+    X = df[ALL_FEATURES].copy()
+    y = (df[TARGET_COL].astype(str).str.strip() == "Yes").astype(int)
+    return X, y
