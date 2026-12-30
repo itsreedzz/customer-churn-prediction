@@ -1,0 +1,16 @@
+# Environment & cache
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.env.*
+
+# Raw dataset (download dari Kaggle)
+data/raw/*.csv
+data/raw/*.zip
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
