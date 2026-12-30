@@ -1,4 +1,5 @@
 from pathlib import Path
+import numpy as np
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -114,3 +115,57 @@ def split_features_target(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     X = df[ALL_FEATURES].copy()
     y = (df[TARGET_COL].astype(str).str.strip() == "Yes").astype(int)
     return X, y
+
+ADDON_COLS = [
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+]
+
+ENG_NUMERIC_FEATURES = NUMERIC_FEATURES + [
+    "log_tenure",
+    "avg_monthly_spend",
+    "charge_delta",
+    "num_addon_services",
+]
+ENG_BINARY_FEATURES = BINARY_INT_FEATURES + [
+    "has_auto_payment",
+    "is_fiber_no_support",
+]
+
+
+def add_engineered_features(X: pd.DataFrame) -> pd.DataFrame:
+    """Add leak-free, row-wise domain features for Telco churn modeling."""
+    df = X.copy()
+
+    tenure = pd.to_numeric(df["tenure"], errors="coerce").astype(float)
+    monthly = pd.to_numeric(df["MonthlyCharges"], errors="coerce").astype(float)
+    total = pd.to_numeric(df["TotalCharges"], errors="coerce").astype(float)
+
+    # Log transform untuk menangkap penurunan churn tajam di awal masa langganan
+    df["log_tenure"] = np.log1p(np.clip(tenure, 0.0, None))
+
+    # Selisih tagihan saat ini terhadap rata-rata historis (indikasi kenaikan harga / akhir promo)
+    avg_spend = np.where(tenure > 0.0, total / np.where(tenure > 0.0, tenure, 1.0), monthly)
+    df["avg_monthly_spend"] = avg_spend
+    df["charge_delta"] = monthly - avg_spend
+
+    # Jumlah add-on internet aktif (indikator stickiness / bundling)
+    addon_count = np.zeros(len(df), dtype=int)
+    for col in ADDON_COLS:
+        addon_count += (df[col].astype(str).str.strip() == "Yes").to_numpy(dtype=int)
+    df["num_addon_services"] = addon_count
+
+    # Flag pembayaran otomatis & kombinasi berisiko tinggi (temuan EDA PR #2)
+    df["has_auto_payment"] = (
+        df["PaymentMethod"].astype(str).str.contains("automatic", case=False, na=False).astype(int)
+    )
+    df["is_fiber_no_support"] = (
+        (df["InternetService"].astype(str).str.strip() == "Fiber optic")
+        & (df["TechSupport"].astype(str).str.strip() == "No")
+    ).astype(int)
+
+    return df

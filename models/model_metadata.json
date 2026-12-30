@@ -1,0 +1,219 @@
+{
+  "model_name": "LogisticRegression [Engineered Features]",
+  "version": "1.0.0",
+  "trained_at_utc": "2026-12-30T14:36:36.496088+00:00",
+  "sklearn_version": "1.10.0",
+  "python_version": "3.15.2",
+  "hyperparameters": {
+    "solver": "lbfgs",
+    "alpha": 1.0,
+    "max_iter": 2000
+  },
+  "dataset": {
+    "total_rows": 7043,
+    "train_rows_eval": 5634,
+    "test_rows_eval": 1409,
+    "overall_churn_rate": 0.2654,
+    "serving_refit_on_full_data": true
+  },
+  "cv_metrics_train": {
+    "n_splits": 5,
+    "pr_auc_mean": 0.6712,
+    "pr_auc_std": 0.0152,
+    "roc_auc_mean": 0.8496,
+    "roc_auc_std": 0.0113,
+    "brier_mean": 0.1332
+  },
+  "thresholds": {
+    "default": 0.5,
+    "f1_optimal_oof": 0.34,
+    "business_optimal_oof": 0.34,
+    "recommended": 0.34
+  },
+  "business_assumptions": {
+    "offer_cost": 30.0,
+    "save_rate": 0.3,
+    "horizon_months": 6,
+    "gross_margin": 0.7
+  },
+  "holdout_metrics": {
+    "n_test": 1409,
+    "churn_rate": 0.2654,
+    "total_churned_mrr": 27214.9,
+    "pr_auc": 0.6648,
+    "roc_auc": 0.8467,
+    "brier_loss": 0.135,
+    "pr_auc_95ci": [
+      0.6134,
+      0.7142
+    ],
+    "roc_auc_95ci": [
+      0.8237,
+      0.8675
+    ],
+    "at_default_050": {
+      "threshold": 0.5,
+      "flagged": 300,
+      "tp": 200,
+      "fp": 100,
+      "fn": 174,
+      "tn": 935,
+      "recall": 0.5348,
+      "precision": 0.6667,
+      "f1": 0.5935,
+      "captured_mrr": 15406.1,
+      "saved_value": 19411.69,
+      "campaign_cost": 9000.0,
+      "net_profit": 10411.69,
+      "roi_pct": 115.7
+    },
+    "at_f1_opt": {
+      "threshold": 0.34,
+      "flagged": 484,
+      "tp": 272,
+      "fp": 212,
+      "fn": 102,
+      "tn": 823,
+      "recall": 0.7273,
+      "precision": 0.562,
+      "f1": 0.634,
+      "captured_mrr": 20790.75,
+      "saved_value": 26196.34,
+      "campaign_cost": 14520.0,
+      "net_profit": 11676.34,
+      "roi_pct": 80.4
+    },
+    "at_biz_opt": {
+      "threshold": 0.34,
+      "flagged": 484,
+      "tp": 272,
+      "fp": 212,
+      "fn": 102,
+      "tn": 823,
+      "recall": 0.7273,
+      "precision": 0.562,
+      "f1": 0.634,
+      "captured_mrr": 20790.75,
+      "saved_value": 26196.34,
+      "campaign_cost": 14520.0,
+      "net_profit": 11676.34,
+      "roi_pct": 80.4
+    }
+  },
+  "feature_schema": {
+    "raw_features": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges",
+      "SeniorCitizen",
+      "gender",
+      "Partner",
+      "Dependents",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod"
+    ],
+    "numeric_stats": {
+      "tenure": {
+        "min": 0.0,
+        "median": 29.0,
+        "max": 72.0
+      },
+      "MonthlyCharges": {
+        "min": 18.25,
+        "median": 70.35,
+        "max": 118.75
+      },
+      "TotalCharges": {
+        "min": 0.0,
+        "median": 1394.55,
+        "max": 8684.8
+      }
+    },
+    "binary_features": [
+      "SeniorCitizen"
+    ],
+    "categorical_options": {
+      "gender": [
+        "Female",
+        "Male"
+      ],
+      "Partner": [
+        "No",
+        "Yes"
+      ],
+      "Dependents": [
+        "No",
+        "Yes"
+      ],
+      "PhoneService": [
+        "No",
+        "Yes"
+      ],
+      "MultipleLines": [
+        "No",
+        "No phone service",
+        "Yes"
+      ],
+      "InternetService": [
+        "DSL",
+        "Fiber optic",
+        "No"
+      ],
+      "OnlineSecurity": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "OnlineBackup": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "DeviceProtection": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "TechSupport": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "StreamingTV": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "StreamingMovies": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "Contract": [
+        "Month-to-month",
+        "One year",
+        "Two year"
+      ],
+      "PaperlessBilling": [
+        "No",
+        "Yes"
+      ],
+      "PaymentMethod": [
+        "Bank transfer (automatic)",
+        "Credit card (automatic)",
+        "Electronic check",
+        "Mailed check"
+      ]
+    }
+  }
+}
